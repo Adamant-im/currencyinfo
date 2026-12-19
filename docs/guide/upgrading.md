@@ -71,7 +71,7 @@ If you pin exact versions, edit the tag in the Compose file first:
 ```yaml
 services:
   app:
-    image: ghcr.io/adamant-im/currencyinfo:4.2.0
+    image: ghcr.io/adamant-im/currencyinfo:4.2.1
 ```
 
 ## Upgrading a source installation
@@ -81,7 +81,7 @@ The same configuration migration applies: see [configuration migration](#412-to-
 ```bash
 cd /opt/currencyinfo
 git fetch --tags
-git checkout v4.2.0
+git checkout v4.2.1
 pnpm install --ignore-scripts --frozen-lockfile
 pnpm run deps:setup
 pnpm run build
@@ -104,7 +104,7 @@ Move the file aside and re-run the checkout. Keep the copy until you have compar
 
 ```bash
 mv pnpm-workspace.yaml ../pnpm-workspace.yaml.local
-git checkout v4.2.0
+git checkout v4.2.1
 ```
 
 `config.jsonc` and `logs/` are git-ignored, so they are never touched by a checkout.
@@ -217,7 +217,7 @@ Config validation happens before anything else, so a throwaway container tells y
 ```bash
 docker run --rm \
   -v "$(pwd)/config.jsonc:/usr/src/currencyinfo/config.jsonc:ro" \
-  ghcr.io/adamant-im/currencyinfo:4.2.0
+  ghcr.io/adamant-im/currencyinfo:4.2.1
 ```
 
 A rejected configuration prints the report above and exits non-zero. An accepted one prints `InfoService successfully read the configuration file` and then fails on the database it cannot reach, which is the expected outcome for this check — stop it with Ctrl-C.

@@ -70,7 +70,7 @@ curl "http://localhost:36661/get?coin=BTC,ETH"
     "ETH/USD": 3420.12
   },
   "last_updated": 1720472046060,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 

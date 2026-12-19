@@ -18,7 +18,7 @@ GET http://localhost:36661/get?coin=BTC,ETH
     "ETH/USD": 3420.12
   },
   "last_updated": 1720472046060,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 
@@ -106,7 +106,7 @@ curl -s "http://localhost:36661/get?coin=BTC"  # rates
 Pin a version rather than `latest` for anything you depend on:
 
 ```bash
-docker pull ghcr.io/adamant-im/currencyinfo:4.2.0
+docker pull ghcr.io/adamant-im/currencyinfo:4.2.1
 ```
 
 Full walkthrough: [Quick start with Docker](https://currencyinfo.docs.adamant.im/guide/quick-start).

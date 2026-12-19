@@ -20,7 +20,7 @@ All repository artifacts—including code, comments, documentation, commits, iss
 
 ## Development setup
 
-Use Node.js 22.12 or newer and pnpm 12.3.4, which `packageManager` pins. The service itself runs on any Node.js 22, but the documentation toolchain resolves Vite 8 and Rolldown, which require `^20.19.0 || >=22.12.0`, and the compiled build reaches the ESM-only NestJS 12 packages through `require(esm)`, which arrived in 22.12. Running the test suite needs 24.9 — see [Validation](#validation):
+Use Node.js 22.12 or newer and pnpm 12.30.1, which `packageManager` pins. The service itself runs on any Node.js 22, but the documentation toolchain resolves Vite 8 and Rolldown, which require `^20.19.0 || >=22.12.0`, and the compiled build reaches the ESM-only NestJS 12 packages through `require(esm)`, which arrived in 22.12. Running the test suite needs 24.9 — see [Validation](#validation):
 
 ```bash
 git clone https://github.com/Adamant-im/currencyinfo.git

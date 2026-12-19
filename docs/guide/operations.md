@@ -89,7 +89,7 @@ Do not cache `/status`. Its whole purpose is to report the current moment.
   "updating": false,
   "next_update": 1720472646060,
   "last_updated": 1720472000000,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 

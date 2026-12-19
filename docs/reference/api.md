@@ -19,7 +19,7 @@ Every successful response carries the same wrapper, with the endpoint's own fiel
   "success": true,
   "date": 1720472096540,
   "last_updated": 1720472046060,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 
@@ -109,7 +109,7 @@ Unknown parameters are rejected with `400`.
     "ETH/USD": 3420.12
   },
   "last_updated": 1720472046060,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 
@@ -201,7 +201,7 @@ At least one of them must be present. Unknown parameters are rejected.
     }
   ],
   "last_updated": 1720472046060,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 
@@ -267,7 +267,7 @@ GET /status
   "updating": false,
   "next_update": 1720472646060,
   "last_updated": 1720472000000,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 
@@ -292,7 +292,7 @@ Before the first successful cycle:
   "updating": true,
   "next_update": 1720929107763,
   "last_updated": null,
-  "version": "4.2.0"
+  "version": "4.2.1"
 }
 ```
 
