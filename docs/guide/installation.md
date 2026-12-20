@@ -13,7 +13,7 @@ Whichever you choose, the configuration file and the MongoDB requirements are id
 | Component | Version | Notes |
 | --- | --- | --- |
 | Node.js | 22.12 or newer | Only for a source installation. The service runs on any Node.js 22; 22.12 is the floor both for the documentation toolchain, which resolves Vite 8 and Rolldown, and for `require(esm)`, which the compiled build uses to load the ESM-only NestJS 12 packages. Running the test suite needs 24.9 — see [contributing](../project/contributing.md#validation) |
-| pnpm | 12.3.4 | Pinned through `packageManager`; npm works but the lockfile is pnpm's |
+| pnpm | 12.30.1 | Pinned through `packageManager`; npm works but the lockfile is pnpm's |
 | MongoDB | 6.0 or newer | 8.0 is what the shipped Compose file pins |
 | Docker | 24 or newer | Only for container deployments |
 
@@ -39,7 +39,7 @@ docker pull ghcr.io/adamant-im/currencyinfo:latest
 
 | Tag | Moves | Use it for |
 | --- | --- | --- |
-| `4.2.0` | Never | Production. Pin this |
+| `4.2.1` | Never | Production. Pin this |
 | `4.2` | Within a minor series | Automatic patch updates |
 | `4` | Within a major series | Automatic minor updates |
 | `latest` | Newest stable release | Evaluation and development |
@@ -56,7 +56,7 @@ docker run -d \
   --restart always \
   -p 36661:36661 \
   -v "$(pwd)/config.jsonc:/usr/src/currencyinfo/config.jsonc:ro" \
-  ghcr.io/adamant-im/currencyinfo:4.2.0
+  ghcr.io/adamant-im/currencyinfo:4.2.1
 ```
 
 Because the process runs as UID `1000` and Docker cannot change the ownership of a bind mount, run this once on Linux before the first start:
@@ -72,12 +72,12 @@ Every published image carries OCI metadata, a build provenance attestation, and 
 
 ```bash
 # Labels and platforms
-docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.0
+docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.1
 
 # Build provenance and SBOM attestations
-docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.0 \
+docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.1 \
   --format '{{ json .Provenance }}'
-docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.0 \
+docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.1 \
   --format '{{ json .SBOM }}'
 ```
 
@@ -164,7 +164,7 @@ Install the shim once, and the commands on this page work as written:
 
 ```bash
 corepack enable pnpm
-pnpm --version   # 12.3.4, taken from `packageManager`
+pnpm --version   # 12.30.1, taken from `packageManager`
 ```
 :::
 

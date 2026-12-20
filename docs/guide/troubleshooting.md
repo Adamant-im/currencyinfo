@@ -75,7 +75,7 @@ Connection is attempted once, with a 2 second server-selection timeout and no re
 ## `/get` returns an empty result
 
 ```json
-{ "success": true, "date": 1720472096540, "result": {}, "last_updated": null, "version": "4.2.0" }
+{ "success": true, "date": 1720472096540, "result": {}, "last_updated": null, "version": "4.2.1" }
 ```
 
 - `last_updated: null` means no snapshot has ever been stored. See the previous section

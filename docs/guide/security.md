@@ -117,12 +117,12 @@ The repository's dependency policy is deliberately conservative:
 - `pnpm-lock.yaml` is committed, and CI installs with `--frozen-lockfile`
 - transitive packages with known advisories are pinned through `overrides` in `pnpm-workspace.yaml` whenever the resolved tree would otherwise carry a vulnerable version. The list is reviewed on every dependency update and an entry is dropped once upstream resolves to a patched version on its own
 
-As of 4.2.0 the list is:
+As of 4.2.1 the list is:
 
 | Package | Pinned to | Tree | Why |
 | --- | --- | --- | --- |
-| `multer` | `2.3.0` | production | `@nestjs/platform-express` pins an exact `2.2.0`, which carries three HIGH denial-of-service advisories and one low-severity one. Currencyinfo mounts no upload route, so none is reachable here, but the package ships in the runtime image |
-| `js-yaml` | `3.15.2`, `4.3.2` | development | One CPU-exhaustion advisory per major line, reaching the tree through `jest` and `@nestjs/cli`. Neither line is in the production tree; both pins are patch-level |
+| `glob` | `15.0.9` | development | Jest's reporting and coverage tooling resolves older major lines with known advisories. The override keeps the tooling tree on a patched, supported release |
+| `minimatch` | `11.0.19` | development | Jest, NestJS CLI, SWC CLI, and ESLint resolve older major lines with known advisories. The override keeps their CommonJS consumers on a patched, supported release |
 
 Check the tree yourself before deploying an unreleased revision. Both commands must come back clean:
 
@@ -142,10 +142,10 @@ The gate lives in [`publish-docker.yml`](https://github.com/Adamant-im/currencyi
 
 ```bash
 # Trivy
-trivy image ghcr.io/adamant-im/currencyinfo:4.2.0
+trivy image ghcr.io/adamant-im/currencyinfo:4.2.1
 
 # Grype against the published SBOM
-docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.0 \
+docker buildx imagetools inspect ghcr.io/adamant-im/currencyinfo:4.2.1 \
   --format '{{ json .SBOM }}' > sbom.json
 grype sbom:sbom.json
 ```
