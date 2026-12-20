@@ -13,7 +13,7 @@ WORKDIR /usr/src/currencyinfo
 # install fails outright when a dependency with an install script has no recorded decision, so the
 # file has to be here before the install rather than arriving with the sources below.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN npm install -g pnpm@12.3.4 && \
+RUN npm install --ignore-scripts -g pnpm@12.30.1 && \
     pnpm install --ignore-scripts --frozen-lockfile && \
     pnpm run deps:setup
 

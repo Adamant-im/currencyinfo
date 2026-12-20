@@ -2,7 +2,7 @@ services:
   app:
     container_name: currencyinfo
     # Published on every stable release for linux/amd64 and linux/arm64.
-    # Pin an exact version in production, for example `:4.2.0`, so an upgrade is a deliberate act.
+    # Pin an exact version in production, for example `:4.2.1`, so an upgrade is a deliberate act.
     image: ghcr.io/adamant-im/currencyinfo:latest
     # Contributors and platforms outside the published manifest: comment out `image` above and
     # uncomment this to build from the checkout instead.
